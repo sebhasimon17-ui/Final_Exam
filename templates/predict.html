@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f7fa">
+  <title>Predict Revenue | Enterprise Insights</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Enterprise Insights home">
+        <span class="brand-mark" aria-hidden="true">E</span>
+        <span>Enterprise<span class="brand-light">Insights</span></span>
+      </a>
+      <a class="topbar-link" href="{{ url_for('home') }}">Project overview</a>
+    </header>
+
+    <section class="intro" aria-labelledby="page-title">
+      <p class="eyebrow"><span class="eyebrow-line"></span> REVENUE PREDICTION</p>
+      <h1 id="page-title">Your business,<br><span>at a glance.</span></h1>
+      <p class="intro-copy">Enter your enterprise details below to get an estimated annual revenue in USD.</p>
+    </section>
+
+    <section class="estimator-card" aria-label="Enterprise details form">
+      <div class="card-heading">
+        <div>
+          <p class="step-label">COMPANY PROFILE <span>·</span> 1 MIN</p>
+          <h2>Tell us about your business</h2>
+        </div>
+        <span class="card-icon" aria-hidden="true">↗</span>
+      </div>
+
+      <form method="POST" action="{{ url_for('predict') }}">
+        <div class="form-grid">
+          <div class="field">
+            <label for="employees">Employees</label>
+            <input id="employees" type="number" name="employees" min="0" placeholder="e.g. 250" required>
+            <small>Approximate total headcount</small>
+          </div>
+          <div class="field">
+            <label for="legal-units">Legal units</label>
+            <input id="legal-units" type="number" name="legal_units_count" min="0" placeholder="e.g. 12" required>
+            <small>Entities in the company group</small>
+          </div>
+          <div class="field">
+            <label for="subsidiaries">Direct subsidiaries</label>
+            <input id="subsidiaries" type="number" name="direct_subsidiaries_count" min="0" placeholder="e.g. 4" required>
+            <small>Subsidiaries owned directly</small>
+          </div>
+          <div class="field">
+            <label for="hierarchy-depth">Hierarchy depth</label>
+            <input id="hierarchy-depth" type="number" name="max_hierarchy_depth" min="0" placeholder="e.g. 3" required>
+            <small>Levels in your organization</small>
+          </div>
+          <div class="field">
+            <label for="company-type">Company type</label>
+            <input id="company-type" type="text" name="company_type" placeholder="e.g. PUBLIC" required>
+            <small>How the company is classified</small>
+          </div>
+          <div class="field">
+            <label for="jurisdiction">Jurisdiction</label>
+            <input id="jurisdiction" type="text" name="enterprise_group_jurisdiction" placeholder="e.g. US-DE" required>
+            <small>Primary registration location</small>
+          </div>
+          <div class="field field-full">
+            <label for="standalone">Standalone entity</label>
+            <select id="standalone" name="is_standalone_entity">
+              <option value="True">Yes, this is a standalone entity</option>
+              <option value="False">No, it belongs to a company group</option>
+            </select>
+          </div>
+        </div>
+
+        {% if error %}
+          <p class="error-message" role="alert">{{ error }}</p>
+        {% endif %}
+
+        <button type="submit">Estimate annual revenue <span aria-hidden="true">→</span></button>
+        <p class="form-footnote"><span aria-hidden="true">✦</span> Your estimate is generated using your company profile.</p>
+      </form>
+    </section>
+
+    {% if prediction is not none %}
+      <section class="result-card" aria-live="polite">
+        <div>
+          <p class="result-label">ESTIMATED ANNUAL REVENUE</p>
+          <h2>${{ "{:,.2f}".format(prediction) }}</h2>
+        </div>
+        <span class="result-icon" aria-hidden="true">$</span>
+      </section>
+    {% endif %}
+
+    <footer>Estimates are for informational purposes only.</footer>
+  </main>
+</body>
+</html>

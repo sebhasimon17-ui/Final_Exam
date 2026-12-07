@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f7fa">
+  <title>Enterprise Revenue Estimator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Enterprise Insights home">
+        <span class="brand-mark" aria-hidden="true">E</span>
+        <span>Enterprise<span class="brand-light">Insights</span></span>
+      </a>
+      <span class="topbar-note"><span class="status-dot"></span> Revenue intelligence</span>
+    </header>
+
+    <section class="intro" aria-labelledby="page-title">
+      <p class="eyebrow"><span class="eyebrow-line"></span> BUSINESS ESTIMATOR</p>
+      <h1 id="page-title">Understand your<br><span>revenue potential.</span></h1>
+      <p class="intro-copy">Explore the project behind the estimate, then use your company's profile to predict annual revenue.</p>
+    </section>
+
+    <section class="overview" aria-labelledby="overview-title">
+      <div class="overview-heading">
+        <p class="step-label">THE PROJECT</p>
+        <h2 id="overview-title">Project overview</h2>
+      </div>
+      <div class="overview-grid">
+        <article class="overview-item">
+          <span class="overview-number">01</span>
+          <div>
+            <h3>What does it do?</h3>
+            <p>It estimates a company's annual revenue in USD from its size, structure, and business profile.</p>
+          </div>
+        </article>
+        <article class="overview-item">
+          <span class="overview-number">02</span>
+          <div>
+            <h3>How does it work?</h3>
+            <p>A machine-learning model uses patterns learned from company data to produce an estimated revenue.</p>
+          </div>
+        </article>
+        <article class="overview-item">
+          <span class="overview-number">03</span>
+          <div>
+            <h3>What should I enter?</h3>
+            <p>Provide employee and entity counts, hierarchy depth, company type, jurisdiction, and standalone status.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <a class="primary-link" href="{{ url_for('predict') }}">Start revenue prediction <span aria-hidden="true">→</span></a>
+
+    <footer>Estimates are for informational purposes only.</footer>
+  </main>
+</body>
+</html>
